@@ -1,43 +1,50 @@
 % This file specifies information specific to your thesis, such as your
 % title, advisor, dedication, etc.
 
-
-% To remove optional components, comment out the line
-\abtitlepgtrue
-\abstractpgtrue
+% To remove an optional component, change its "true" to "false"
+% (for example, \ackfalse). Commenting a line out only works for
+% components that are off by default (copyright page and dedication).
 \titlepgtrue
 \copyrighttrue %(optional)
-%\signaturepagetrue %remove signature page
 \acktrue %(optional)
+%\dedicationtrue %(optional)
 \tablecontentstrue
-\tablespagetrue
-\figurespagetrue
+\tablespagetrue % required when there is more than one table
+\figurespagetrue % required when there is more than one figure
 
 \title{Thesis Title}
 \author{Firstname Lastname}
-\advisor{Professor Firstname Lastname}
+\degree{Doctor of Philosophy} % or Master of Science, etc.
 \dept{Yourdepartment}   % e.g., Biostatistics
-\submitdate{May 2023}
-%\copyrightyear{2024}   % Only necessary if different from submit year
-\supervisor{Firstname Lastname}
+\submitdate{May 2027}
+\copyrightyear{2027}   % your graduation year
+\advisor{Firstname Lastname}   % listed as Thesis Supervisor
 \membera{Firstname Lastname}
 \memberb{Firstname Lastname}
 \memberc{Firstname Lastname}
-\memberd{Firstname Lastname}
+\memberd{Firstname Lastname}   % optional; delete this line if unused
+
+% Also update the PDF metadata (title, author, subject, keywords) in the
+% \hypersetup block in thesis.tex
 
 \newcommand{\abstextwithesis}
 {
 abstract
 }
- 
-\newcommand{\acknowledgement}
-{
-acknowledgment 
-}
 
 \newcommand{\pubabstextwithesis}
 {
-Public abstract
+Public abstract (aim for 250 words or fewer)
+}
+
+\newcommand{\acknowledgement}
+{
+acknowledgment
+}
+
+\newcommand{\dedication}
+{
+dedication
 }
 
 \beforepreface

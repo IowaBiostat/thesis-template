@@ -1,5 +1,11 @@
-thesis.pdf: thesis.tex front.tex chap1.tex chap2.tex chap3.tex chap4.tex chap5.tex
-	pdflatex thesis
-	bibtex thesis
-	pdflatex thesis
-	pdflatex thesis
+# Build with LuaLaTeX via latexmk, which runs bibtex and reruns LuaLaTeX as
+# many times as needed. Settings are in .latexmkrc, so running `latexmk`
+# directly does the same thing. Output, including the PDF, goes in build/.
+
+.PHONY: thesis clean
+
+thesis:
+	latexmk thesis.tex
+
+clean:
+	rm -rf build

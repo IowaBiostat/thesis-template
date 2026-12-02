@@ -1,9 +1,28 @@
 % This file contains new command definitions
 
-\newcommand{\y}{\mathbf{y}}
-\newcommand{\X}{\mathbf{X}}
-\providecommand{\bb}{\boldsymbol{\beta}}
+% Under unicode-math, use \symbf (bold upright) and \symbfit (bold italic)
+% for bold math symbols rather than \mathbf or \boldsymbol
+\newcommand{\y}{\symbf{y}}
+\newcommand{\X}{\symbf{X}}
+\providecommand{\bb}{\symbfit{\beta}}
 \providecommand{\Ex}{\mathbb{E}}
 \providecommand{\al}[2]{\begin{align}\label{#1}#2\end{align}}
 
 \newtheorem{thm}{Theorem}
+
+% Figures with alt text (required by the readability standards)
+% Usage: \thesisfig[<alt text>]{<file>}
+% Alt text should be plain text (no math or formatting) describing what the
+% figure shows. If it is left out, the build still works but the log warns,
+% so the log doubles as a list of figures still missing alt text.
+\NewDocumentCommand{\thesisfig}{o m}{%
+  \IfNoValueTF{#1}
+    {\includegraphics[width=\linewidth]{#2}}%
+    {\includegraphics[width=\linewidth, alt={#1}]{#2}}%
+}
+
+% Tables. Use \captionof{table}{...} for the caption, not \caption.
+% Usage: \begin{thesistbl}[<font size>] ... \end{thesistbl}
+\NewDocumentEnvironment{thesistbl}{O{\normalsize}}
+  {\begin{table}[htbp]\centering #1}
+  {\end{table}}

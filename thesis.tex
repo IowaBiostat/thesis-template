@@ -1,21 +1,81 @@
+%% PDF tagging, required by the Graduate College readability standards
+%% (fall 2026). This must come before \documentclass. It requires LuaLaTeX
+%% and LaTeX 2025-11-01 or later (TeX Live 2026). Check the final PDF with
+%% PAC or Adobe Acrobat's accessibility checker before submission.
+\DocumentMetadata{
+  lang=en-US,
+  pdfversion=2.0,
+  pdfstandard=ua-2,
+  tagging=on
+}
+
 \documentclass[12pt]{report}
+
+%% The Graduate College does not require tagged equations (as of fall 2026),
+%% so skip MathML generation
+\tagpdfsetup{math/mathml/luamml/load=false}
+
+%% Tag the first row of every table as its header row. For a table with two
+%% header rows, put \tagpdfsetup{table/header-rows={1,2}} inside its
+%% thesistbl environment.
+\tagpdfsetup{table/header-rows={1}}
+
+%% Stop with a clear message if LaTeX is too old for tagging, or if the
+%% document isn't being compiled with LuaLaTeX
+\providecommand\IfFormatAtLeastTF[3]{#3}
+\IfFormatAtLeastTF{2025/11/01}{}{%
+  \GenericError{}%
+  {This document requires LaTeX 2025-11-01 or later\MessageBreak
+  (TeX Live 2026 or newer). Found: \fmtversion}%
+  {Please update your TeX distribution.}%
+  {}%
+  \batchmode\stop
+}
+\usepackage{iftex}
+\RequireLuaTeX
 
 %% Thesis style file
 \usepackage{uithesis}
 
-%% Other packages
-%% These are optional, depending on what is in your thesis.
-%% However, assuming that you have equations, figures, and tables,
-%% I would recommend including all of them.
-%% This may require installation of missing packages
+%% Required by the readability standards
+\usepackage[document]{ragged2e}   % left-aligned, not justified, text
 \usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsthm}
+\usepackage{unicode-math}         % accessible math (replaces amssymb)
+\setmathfont{Latin Modern Math}
 \usepackage{graphicx}
 \graphicspath{{fig/}}
+\usepackage{capt-of}              % \captionof for tagged tables; don't load
+                                  % the caption or floatrow packages, which
+                                  % break tagging
+
+%% Other packages
+%% These are optional, depending on what is in your thesis.
+\usepackage{amsthm}
+\usepackage{booktabs}
 \usepackage{natbib}
-\usepackage{floatrow}
-\usepackage{caption}
+
+%% Float placement
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+
+%% Links, PDF bookmarks, and PDF metadata (required by the readability
+%% standards). Load hyperref after the other packages. hidelinks keeps links
+%% from being boxed or colored, so text keeps normal contrast.
+\usepackage[bookmarks=true, bookmarksnumbered=true, bookmarksopen=true,
+  hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Thesis Title},
+  pdfauthor={Firstname Lastname},
+  pdfsubject={Yourdepartment},
+  pdfkeywords={keyword one, keyword two, keyword three},
+  pdflang={en-US},
+  pdfdisplaydoctitle=true
+}
 
 \input{newcommands}
 

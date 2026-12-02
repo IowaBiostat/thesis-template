@@ -6,24 +6,25 @@ An equation:
 
 A reference \citep{Tibshirani1996}.
 
-A figure.
-\begin{figure}[ht!]
+A figure. Use \verb|\thesisfig| rather than \verb|\includegraphics|; its
+optional argument is the alt text, which the readability standards require.
+\begin{figure}[htbp]
  \centering
- \includegraphics[width=0.6\textwidth]{fig1}
+ \thesisfig[Scatter plot of the numbers 1 through 10 against their index, so the ten points fall on a straight line rising from the lower left to the upper right.]{fig1}
  \caption[Short caption]{\label{fig:fig1}Short caption.  More caption.}
 \end{figure}
 
-A table.
-\begin{table}[ht!]
- \ttabbox
- {\caption{\label{tab:tab1}Tables can only have short captions.}}
- {\begin{tabular}{cccc}
-\hline
+A table. Use the \texttt{thesistbl} environment and \verb|\captionof{table}|
+rather than \verb|\caption|. The first row is tagged as the header row.
+\begin{thesistbl}
+ \captionof{table}{\label{tab:tab1}Tables can only have short captions.}
+ \begin{tabular}{cccc}
+ \toprule
  & A & B & C \\
-\hline
-A & 1 & 2 & 3 \\
-B & 4 & 5 & 6 \\
-C & 7 & 8 & 9 \\
-\hline
-\end{tabular}}
-\end{table}
+ \midrule
+ A & 1 & 2 & 3 \\
+ B & 4 & 5 & 6 \\
+ C & 7 & 8 & 9 \\
+ \bottomrule
+ \end{tabular}
+\end{thesistbl}

@@ -1,8 +1,2 @@
-thesis.pdf
-*.bbl
-*.aux
-*.blg
-*.log
-*.lot
-*.toc
-*.lof
+# Build output (see .latexmkrc)
+build/
